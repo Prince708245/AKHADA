@@ -19,7 +19,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   return (
     <nav
       aria-label="Workout days"
-      className="akhada-dock-wrap pointer-events-none fixed bottom-0 left-0 right-0 z-30 flex justify-center pt-2"
+      className="akhada-dock-wrap pointer-events-none absolute bottom-0 left-0 right-0 z-30 flex justify-center pt-2"
     >
       <div
         role="tablist"

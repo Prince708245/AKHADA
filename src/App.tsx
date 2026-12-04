@@ -389,7 +389,10 @@ export default function App() {
 
       {/* Main Scrollable Content Area */}
       <main ref={scrollRef} className="akhada-scroll relative z-10">
-        <div className="mx-auto w-full max-w-5xl px-4 pb-28 pt-4 sm:px-6 sm:pt-6">
+        <div
+          className="mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6 sm:pt-6"
+          style={{ paddingBottom: 'calc(96px + env(safe-area-inset-bottom, 0px))' }}
+        >
           {/* Dismissible Install Card (feature-detected, never shown when installed) */}
           {showInstallBanner && (
             <div className="stealth-card mb-4 flex items-center justify-between gap-3 rounded-2xl px-4 py-3">

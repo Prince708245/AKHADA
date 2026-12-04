@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lean Strength PPL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEEE9;--card:#FFFFFF;--ink:#171B19;--mute:#5F6862;--line:#D5D9D2;--acc:#2D55E0;--accink:#FFFFFF;--done:#1E8A5A;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121513;--card:#1B1F1C;--ink:#ECEFEA;--mute:#98A19A;--line:#2E3430;--acc:#7F9BFF;--accink:#0E1320;--done:#4CCB8E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121513;--card:#1B1F1C;--ink:#ECEFEA;--mute:#98A19A;--line:#2E3430;--acc:#7F9BFF;--accink:#0E1320;--done:#4CCB8E;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:18px 14px 40px}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:34px;line-height:1.05;margin:0 0 2px;letter-spacing:.2px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:54px;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-size:13px;text-align:center;cursor:pointer}
+.tab b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:18px;line-height:1.1}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:8px}
+h2{font-family:"Barlow Condensed",sans-serif;font-size:26px;margin:0;line-height:1.1}
+.focus{color:var(--mute);font-size:14px;margin:0}
+.pct{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:700;color:var(--acc)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--done);transition:width .25s}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.ex.abs{border-left:4px solid var(--acc)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.name{font-weight:600;font-size:17px}
+.sr{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
+.muscle{color:var(--mute);font-size:14px;margin:1px 0 10px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.set{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--mute);font:600 15px "Barlow",sans-serif;cursor:pointer}
+.set[aria-pressed="true"]{background:var(--done);border-color:var(--done);color:var(--bg)}
+.wt{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.wt input{width:66px;padding:9px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;text-align:center}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ex details.how{background:transparent;border:0;padding:0;margin:0;flex:1}.hw{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 12px}.play{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--accink);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;padding-left:3px}.play:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.how summary{color:var(--acc);font-size:15px}.how p{margin:6px 0 0;font-size:15px;line-height:1.5}
+.last{margin:8px 0 0;font-size:14px;color:var(--mute)}.last b{color:var(--ink)}.same{margin-left:6px;padding:6px 10px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
+.reset{margin:6px 0 16px;padding:10px 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details ul{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+details li{margin-bottom:5px}
+.rest{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.theme{float:right;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<button class="theme" id="theme" type="button">Theme</button>
+<h1>Lean Strength PPL</h1>
+<p class="sub">6 workouts a week (about 60 minutes each) plus one 10-minute stretch at the end of Saturday. Sunday is total rest. Same exercises for 5 months, add weight when you hit the top reps.</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<section id="view"></section>
+<details>
+<summary>How to train</summary>
+<ul>
+<li>Main lift first. Rest 3 minutes after it, 60 to 90 seconds after the rest. Use a timer.</li>
+<li>Hit the top reps on every set, then add weight next session: 2.5 kg upper body, 5 kg lower body.</li>
+<li>Stop 1 to 2 reps before failure. Never go to failure on squat or deadlift.</li>
+<li>Missed reps two sessions in a row? Drop 10% and build back up.</li>
+<li>Running late? Skip the last accessory, never the main lift.</li>
+<li>Weeks 5, 10, 15 and 20 are deload weeks: 60% of your weights, half the sets.</li>
+<li>Sharp or joint pain: stop that exercise and use a lighter variation. See a doctor if it stays.</li>
+</ul>
+</details>
+<details>
+<summary>Ripped, not bulky</summary>
+<ul>
+<li>First 8 weeks: eat near maintenance with 120 to 135 g protein. If your waist is not shrinking by week 8, cut 300 kcal.</li>
+<li>Walk 8,000 to 10,000 steps daily. Sleep 7 to 8 hours.</li>
+<li>Deadlift is once a week only, so your lower back stays healthy.</li>
+<li>Abs show with lower body fat. Diet and steps do most of that work.</li>
+<li>Keep it at 6 workouts and 1 stretch. Do not add extra sessions. Sunday is total rest.</li>
+</ul>
+</details>
+</main>
+<script>
+var DAYS=[
+{d:"Mon",n:"Push A",f:"Chest, shoulders, triceps",w:["Arm circles, 10 each way","Scapular push-ups, 10","Slow push-ups, 10","Bench ramp-up: bar x10, 50% x5, 70% x3, 85% x1"],e:[
+["Barbell bench press",4,"5","Chest, triceps (main lift, rest 3 min)"],
+["Incline dumbbell press",3,"8–10","Upper chest"],
+["Lateral raises",3,"12–15","Side delts for shoulder width"],
+["Triceps pushdown",3,"10–12","Triceps"],
+["Cable crunch",3,"12–15","Upper abs",1]]},
+{d:"Tue",n:"Pull A",f:"Back, biceps, rear delts",w:["Cat-cow, 8","Dead hang or scapular pull-ups, 8","Bodyweight hip hinge, 10","Deadlift ramp-up: 50% x5, 70% x3, 85% x1"],e:[
+["Deadlift",3,"4","Back, glutes, hamstrings (main lift, rest 3 min)"],
+["Pull-ups (assisted if needed)",3,"6–8","Lats for V-taper"],
+["Seated cable row",3,"8–10","Mid-back, lats"],
+["Face pulls",3,"15","Rear delts, shoulder health"],
+["Barbell curl",3,"8–10","Biceps"],
+["Hanging knee or leg raise",3,"10–12","Lower abs",1]]},
+{d:"Wed",n:"Legs A",f:"Quads, hamstrings, calves",w:["Bodyweight squats, 10","Leg swings, 10 each leg","Glute bridges, 12","Squat ramp-up: bar x10, 50% x5, 70% x3, 85% x1"],e:[
+["Back squat",4,"5","Quads, glutes, core (main lift, rest 3 min)"],
+["Leg press",3,"10","Quads"],
+["Leg curl",3,"10–12","Hamstrings"],
+["Standing calf raise",3,"12–15","Calves"]]},
+{d:"Thu",n:"Push B",f:"Shoulders, upper chest, triceps",w:["Arm circles, 10 each way","Scapular push-ups, 10","Light overhead press, 10","Press ramp-up: bar x10, 50% x5, 70% x3, 85% x1"],e:[
+["Overhead press",4,"5","Shoulders, triceps (main lift, rest 3 min)"],
+["Incline bench press",3,"6–8","Upper chest"],
+["Lateral raises",3,"15","Side delts"],
+["Overhead triceps extension",3,"10–12","Triceps long head"],
+["Ab wheel rollout",3,"8–10","Whole core",1]]},
+{d:"Fri",n:"Pull B",f:"Lats, arms, rear delts (easy on lower back)",w:["Cat-cow, 8","Dead hang or scapular pull-ups, 8","Arm circles, 10","Pulldown ramp-up: 50% x8, 75% x4"],e:[
+["Lat pulldown",4,"6–8","Lats (main lift, rest 3 min)"],
+["One-arm dumbbell row",3,"8–10","Back thickness, each arm"],
+["Rear delt fly",3,"15","Rear delts"],
+["Incline dumbbell curl",3,"10–12","Biceps"],
+["Cable or weighted crunch",3,"12–15","Upper abs",1]]},
+{d:"Sat",n:"Legs B",f:"Glutes, hamstrings, quads, core",w:["Bodyweight squats, 10","Leg swings, 10 each leg","Glute bridges, 12","Hip thrust ramp-up: bar x10, 50% x6, 75% x3"],e:[
+["Hip thrust",4,"8–10","Glutes, hamstrings (main lift, rest 3 min)"],
+["Walking lunges (each leg)",3,"10","Quads, glutes, balance"],
+["Leg extension",3,"12–15","Quads"],
+["Seated calf raise",3,"15","Calves"],
+["Plank",3,"45–60 sec","Deep core",1]]}
+];
+var HOW={
+'One-arm dumbbell row':'Ek haath aur ghutna bench par rakho, peeth seedhi aur zameen ke barabar. Doosre haath mein dumbbell lekar kohni ko kamar ki taraf khicho, kandhe ki haddi paas laao. Dheere neeche. Har side poora set karo.',
+'Hip thrust':'Upar ki peeth bench ke kinare par tikao, bar ya dumbbell hip par rakho. Pair zameen par, ghutne 90 degree. Hip ko upar dhakelo jab tak ghutne se kandhe tak seedhi line ho, glutes tight. Upar 1 second ruko, dheere neeche. Chin seene ki taraf rakho.',
+'Barbell bench press':'Bench par let jao, aankhein bar ke neeche. Bar ko kandhe se thoda wide grip se pakdo, kandhe peeche aur neeche dabake rakho. Bar ko seene ke beech tak dheere laao, phir tezi se upar dhakelo. Pair zameen par jame rakho.',
+'Overhead press':'Seedhe khade ho, bar kandhe ke upar rakho. Pet aur glutes tight rakho. Bar ko seedha sir ke upar dhakelo, sir thoda peeche karke. Upar kohni lock karo, phir dheere neeche laao. Kamar ko peeche mat modo.',
+'Incline dumbbell press':'Bench ko halka sa upar karo (30 degree). Dono hath mein dumbbell lekar seene ke upar dhakelo. Neeche laate waqt kohni body se 45 degree par rakho, seene mein stretch aane tak. Phir upar dhakelo.',
+'Lateral raises':'Dono hath mein halke dumbbell lekar khade ho. Kohni thodi mudi hui rakho. Hath ko side se kandhe ki height tak uthao, jaise pankha. Dheere neeche laao. Jhatka mat do, halka weight lo.',
+'Triceps pushdown':'Cable machine ke saamne khade ho, rope ya bar pakdo. Kohni apni kamar ke paas chipka kar rakho. Hath ko neeche dhakelo jab tak seedhe na ho jaye. Dheere upar laao, kohni mat hilao.',
+'Cable crunch':'Rope ko sir ke paas pakdo, ghutne zameen par rakho. Kamar ko gol karo aur pasliyan hip ki taraf laao, jaise pet ko sikodna. Hip ko mat hilao. Dheere wapas upar aao.',
+'Deadlift':'Pair kandhe jitne chaude rakho, bar pair ke beech mein. Neeche jhuko, peeth seedhi, bar ko pakdo. Seena upar, pet tight. Zameen ko pair se dhakelo aur bar ko jaangh ke paas se uthao. Upar khade hokar kamar peeche mat modo. Bar ko dheere neeche rakho.',
+'Pull-ups (assisted if needed)':'Bar ko kandhe se thoda wide pakdo, hatheli aage. Kandhe neeche dabao, kohni neeche khicho aur upar chadho jab tak chin bar ke upar. Dheere neeche aao. Mushkil ho to assist machine ya band use karo.',
+'Barbell row':'Bar pakdo, kamar se aage jhuko (lagbhag 45 degree), peeth seedhi. Bar ko pet ke neeche tak khicho, kohni peeche. Kandhe ki haddiyan paas laao. Dheere neeche. Kamar gol mat karna.',
+'Face pulls':'Cable ko sir ki height par rakho, rope pakdo. Thoda peeche hato. Rope ko chehre ki taraf khicho, kohni upar aur bahar. Kandhe ke peeche wale hisse ko dabao. Dheere wapas. Halka weight lo.',
+'Barbell curl':'Seedhe khade ho, bar ko neeche se pakdo. Kohni body ke paas chipki rakho. Bar ko kandhe tak curl karo, dheere neeche laao. Kamar se jhatka mat do.',
+'Hanging knee or leg raise':'Bar se latak jao. Ghutne mod kar seene ki taraf uthao, ya pair seedhe karke uthao (mushkil). Kamar ko halka sa upar mod do. Jhoolna nahi. Dheere neeche.',
+'Back squat':'Bar ko peeth par kandhe ke upar rakho. Pair kandhe jitne chaude, panje halke bahar. Seena upar, pet tight, ghutne pair ki direction mein. Kursi par baithne jaise neeche jao jab tak jaangh zameen ke barabar ho. Phir zameen dabakar upar aao.',
+'Romanian deadlift':'Bar hath mein, seedhe khade ho. Ghutne thode mude, hip ko peeche dhakelo. Bar ko jaangh par se neeche sarkao jab tak hamstring mein stretch aaye. Peeth seedhi rakho. Hip aage dhakel kar wapas khade ho.',
+'Leg press':'Machine par peeth lagakar baitho. Pair platform par kandhe jitne chaude. Weight ko neeche laao jab tak ghutne 90 degree. Phir pair se dhakelo, ghutne pura lock mat karo. Kamar seat se mat uthao.',
+'Leg curl':'Machine par let ya baith jao, pad ko takhne ke upar rakho. Pair ko hip ki taraf khicho. Hamstring tight karo, dheere wapas jao. Hip ko mat uthao.',
+'Standing calf raise':'Panje ke bal platform par khade ho. Edi neeche tak laao (stretch), phir tezi se panje par upar uthao. Upar 1 second ruko, dheere neeche aao.',
+'Hanging leg raise':'Bar se latak jao. Pair seedhe ya halke mude hue, kamar ki height tak uthao. Kamar ko halka sa upar mod do. Jhoola mat jhoolo. Dheere neeche laao.',
+'Incline bench press':'Bench ko 30 degree par rakho. Bar ko upar seene (collarbone ke paas) tak laao, phir upar dhakelo. Kandhe peeche, pair zameen par. Bench press jaisa hi hai, bas upar wale seene par zor padta hai.',
+'Close-grip bench press':'Bench par let jao. Bar ko kandhe jitni chaudai se pakdo. Kohni body ke paas rakho, bar ko seene ke neeche wale hisse tak laao. Phir upar dhakelo. Triceps par zor aayega.',
+'Cable fly':'Dono cable ke beech mein khade ho, handle pakdo. Thoda aage jhuko, kohni halki mudi. Hath ko aage laao jaise kisi ko gale lagana ho. Seena tight karo. Dheere wapas, stretch feel karo.',
+'Overhead triceps extension':'Ek dumbbell dono hath se sir ke peeche pakdo. Kohni upar aur paas rakho. Dumbbell ko sir ke upar dhakelo jab tak hath seedhe ho jaye. Dheere wapas neeche. Kohni mat failao.',
+'Ab wheel rollout':'Ghutne par baitho, wheel pakdo. Pet tight rakho. Wheel ko aage rolo jab tak kamar seedhi rahe. Kamar neeche mat girne do. Pet se khichte hue wapas aao. Shuru mein thoda hi aage jao.',
+'Barbell row (heavy)':'Barbell row jaisa hi: bar ko pet ke neeche tak khicho, peeth seedhi, kohni peeche. Weight bhaari rakho lekin form saaf rakho, jhatka mat do.',
+'Lat pulldown':'Machine par baitho, jaangh pad ke neeche. Bar ko wide grip se pakdo. Seena upar karke bar ko seene ke upar tak khicho. Kohni neeche aur peeche. Dheere upar jaane do. Peeche zyada mat jhuko.',
+'Seated cable row':'Baith kar handle pakdo, pair platform par. Peeth seedhi. Handle ko pet ki taraf khicho, kandhe ki haddiyan paas laao. 1 second ruko, dheere wapas. Kamar se jhatka mat do.',
+'Rear delt fly':'Dumbbell lekar aage jhuko ya machine par baitho. Kohni halki mudi. Hath ko side mein uthao jaise pankhe khulte hain. Kandhe ke peeche wale hisse ko dabao. Dheere neeche. Halka weight lo.',
+'Incline dumbbell curl':'Bench ko 45 se 60 degree par rakho, peeth lagakar baitho. Hath neeche latke hue. Dumbbell ko kandhe tak curl karo. Dheere neeche, pura stretch lo. Kohni peeche rakho.',
+'Hammer curl':'Dumbbell ko aise pakdo ki hatheli andar ki taraf ho (hammer ki tarah). Kohni body ke paas. Dumbbell ko kandhe ki taraf curl karo. Dheere neeche laao.',
+'Cable or weighted crunch':'Cable crunch ki tarah pasliyan hip ki taraf mod kar sikodo. Ya zameen par let kar plate seene par rakho aur crunch karo. Gardan se mat khicho, pet se karo.',
+'Trap-bar or lighter deadlift':'Trap bar ke andar khade ho, side ke handle pakdo. Seena upar, peeth seedhi. Zameen ko dabate hue upar khade ho. Weight halka rakho (lagbhag 75%), tezi se uthao, dheere neeche rakho.',
+'Front squat or leg press':'Front squat: bar ko kandhe ke aage rakho, kohni aage. Seena upar, neeche baithkar wapas khade ho. Mushkil lage to leg press karo (upar jaisa).',
+'Walking lunges (each leg)':'Ek pair aage rakho, doosra ghutna zameen ke paas tak neeche laao. Aage wale pair se dhakelo aur doosra pair aage laao. Chalte hue lunge karo. Seena upar rakho. Har pair se 10.',
+'Leg extension':'Machine par baitho, pad ko takhne ke upar rakho. Pair ko seedha karo jab tak ghutna lock ho. Quads ko dabao, dheere neeche laao.',
+'Seated calf raise':'Machine par baith kar ghutne ke upar pad rakho. Panje platform par. Edi neeche tak laao, phir tezi se upar uthao. Upar ruko, dheere neeche.',
+'Plank':'Kohni ke bal ho jao, kohni kandhe ke neeche. Sir se pair tak ek seedhi line banao. Pet aur glutes tight. Kamar neeche mat girne do. 45 se 60 second tak ruko.'
+};
+function yt(n){var q=n.replace(/\(.*?\)/g,'').trim()+' proper form tutorial';return '<a class="play" href="https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer" aria-label="Watch '+esc(n)+' tutorial on YouTube">▶</a>'}
+function how(n){return '<div class="hw"><details class="how"><summary>Kaise karein</summary><p>'+esc(HOW[n]||'')+'</p></details>'+yt(n)+'</div>'}
+var STR=[
+['Cat-cow','1 min','Spine and back','Haath aur ghutne par aao. Saans lete hue peeth neeche aur sir upar, saans chhodte hue peeth gol upar. Dheere dheere karo.'],
+['Thoracic rotation','1 min (30 sec each side)','Upper back','Ek haath sir ke peeche rakho, kohni ko chhat ki taraf ghumao, phir neeche laao. Doosra haath zameen par. Dono side karo.'],
+['Hip flexor lunge stretch','2 min (1 min each side)','Hip flexors, quads','Ek ghutna zameen par, doosra pair aage. Hip ko aage dhakelo, seena upar, pet tight. Peeche wale pair ke hip mein stretch aayega.'],
+['Hamstring stretch','2 min (1 min each side)','Hamstrings','Zameen par baitho, ek pair seedha, doosra mudha hua. Seedhe pair ke panje ki taraf aage jhuko, peeth seedhi rakho.'],
+['Figure-4 glute stretch','2 min (1 min each side)','Glutes, hips','Peeth ke bal let jao. Ek pair ka takhna doosre ghutne par rakho. Neeche wale pair ko seene ki taraf khicho.'],
+['Chest doorway stretch','1 min','Chest, front delts','Darwaze ke frame par kohni 90 degree par rakho. Seena aage dhakelo jab tak chest mein stretch aaye. Gehri saans lo.'],
+['Child’s pose lat stretch','1 min','Lats, lower back','Ghutne par baitho, haath aage failao, hip ko edi ki taraf laao. Maatha zameen par. Gehri saans lo.']
+];
+function wu(D){return '<details><summary>Warm-up, 4 minutes</summary><ul>'+D.w.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></details>'}
+function wkId(){var d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var WK=wkId();
+var S={c:{},h:{},v:2},cur=0;
+function ck(k){return WK+'|'+k}
+function gw(k){return (S.h[k]&&S.h[k][WK])||''}
+function lw(k){var h=S.h[k]||{},ks=Object.keys(h).filter(function(w){return w<WK&&h[w]!==''}).sort(),b=0;Object.keys(h).forEach(function(w){var n=parseFloat(h[w]);if(n>b)b=n});return {w:ks.length?h[ks[ks.length-1]]:'',b:b}}
+function lastLine(k){var l=lw(k);if(!l.w)return '<p class="last">No weight saved yet. Enter today\u2019s kg.</p>';return '<p class="last">Last week: <b>'+esc(l.w)+' kg</b> (best '+l.b+' kg)'+(gw(k)===String(l.w)?'':' <button class="same" type="button" data-same="'+k+'">Same weight</button>')+'</p>'}
+function strCards(){var th='<h2 style="margin:18px 0 4px">10-minute stretch</h2><p class="focus" style="margin-bottom:10px">Do this at the end of Legs B, once a week.</p>';STR.forEach(function(x,i){var k='6-'+i,on=!!(S.c[ck(k)]&&S.c[ck(k)][0]);th+='<div class="ex"><div class="top"><span class="name">'+esc(x[0])+'</span><span class="sr">'+esc(x[1])+'</span></div><p class="muscle">'+esc(x[2])+'</p><div class="hw"><details class="how"><summary>Kaise karein</summary><p>'+esc(x[3])+'</p></details>'+yt(x[0])+'</div><div class="row"><button class="set" data-k="'+k+'" data-s="0" aria-pressed="'+on+'" aria-label="Mark done">✓</button></div></div>'});return th}
+function load(){try{var r=localStorage.getItem("ppl-lean-v1");if(r){var o=JSON.parse(r);if(o&&o.c){if(o.v===2&&o.h){S=o}else{S={c:{},h:{},v:2};var w=o.w||{};Object.keys(w).forEach(function(k){if(w[k]!==''){S.h[k]={};S.h[k][WK]=w[k]}})}}}}catch(e){}}
+function save(){try{localStorage.setItem("ppl-lean-v1",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+var tabs=DAYS.map(function(x,i){return '<button class="tab" role="tab" aria-selected="'+(i===cur)+'" data-d="'+i+'"><b>'+x.d+'</b>'+x.n.split(" ")[0]+(x.n.split(" ")[1]?" "+x.n.split(" ")[1]:"")+'</button>'}).join("")+
+'<button class="tab" role="tab" aria-selected="'+(cur===6)+'" data-d="6"><b>Sun</b>Rest</button>';
+document.getElementById("tabs").innerHTML=tabs;
+var v=document.getElementById("view");
+if(cur===6){v.innerHTML='<div class="rest"><h2>Total rest</h2><p class="focus">No training, no stretching. Eat your protein, sleep well and recover. This is when muscle grows.</p></div>';return}
+var D=DAYS[cur],tot=0,done=0,h='';
+D.e.forEach(function(x,i){
+var k=cur+"-"+i,a=S.c[ck(k)]||[],b='';
+for(var s=0;s<x[1];s++){tot++;if(a[s])done++;b+='<button class="set" data-k="'+k+'" data-s="'+s+'" aria-pressed="'+(!!a[s])+'" aria-label="Set '+(s+1)+'">'+(s+1)+'</button>'}
+h+='<div class="ex'+(x[4]?' abs':'')+'"><div class="top"><span class="name">'+esc(x[0])+'</span><span class="sr">'+x[1]+'×'+esc(x[2])+'</span></div><p class="muscle">'+esc(x[3])+'</p>'+how(x[0])+'<div class="row">'+b+'<label class="wt">kg <input type="number" inputmode="decimal" min="0" step="0.5" data-w="'+k+'" value="'+esc(gw(k))+'" placeholder="'+esc(lw(k).w||"")+'" aria-label="Weight in kg for '+esc(x[0])+'"></label></div>'+lastLine(k)+'</div>'});
+var p=tot?Math.round(done/tot*100):0;
+v.innerHTML='<div class="head"><div><h2>'+D.n+'</h2><p class="focus">'+D.f+'</p></div><span class="pct">'+p+'%</span></div><div class="bar"><i style="width:'+p+'%"></i></div>'+wu(D)+h+(cur===5?strCards():'')+'<button class="reset" data-reset="1" type="button">Clear sets for this day</button>'}
+document.addEventListener("click",function(e){
+var t=e.target.closest("[data-d],[data-k],[data-reset],[data-same],#theme");if(!t)return;
+if(t.id==="theme"){var r=document.documentElement,dk=getComputedStyle(r).colorScheme==="dark";r.setAttribute("data-theme",dk?"light":"dark");return}
+if(t.hasAttribute("data-same")){var kk=t.getAttribute("data-same");S.h[kk]=S.h[kk]||{};S.h[kk][WK]=lw(kk).w;save();render();return}
+if(t.hasAttribute("data-d")){cur=+t.getAttribute("data-d");render();return}
+if(t.hasAttribute("data-reset")){DAYS[cur].e.forEach(function(x,i){delete S.c[ck(cur+"-"+i)]});if(cur===5)STR.forEach(function(x,i){delete S.c[ck("6-"+i)]});save();render();return}
+var k=t.getAttribute("data-k"),s=+t.getAttribute("data-s");var K=ck(k);S.c[K]=S.c[K]||[];S.c[K][s]=!S.c[K][s];save();render()});
+document.addEventListener("input",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-w");if(k){S.h[k]=S.h[k]||{};S.h[k][WK]=e.target.value;save()}});
+load();var g=new Date().getDay();cur=g===0?6:g-1;render();
+</script>
+</body>
+</html>

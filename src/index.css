@@ -1,0 +1,343 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f3f5f8;
+  --bg-elevated: #ffffff;
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-solid: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(15, 20, 30, 0.09);
+  --card-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ink: #0f131a;
+  --ink-muted: #556072;
+  --input-bg: rgba(15, 20, 30, 0.045);
+  --input-border: rgba(15, 20, 30, 0.12);
+  --ring-track: rgba(15, 20, 30, 0.09);
+  --set-idle-bg: rgba(15, 20, 30, 0.03);
+  --set-idle-border: rgba(15, 20, 30, 0.16);
+  --dock-bg: rgba(255, 255, 255, 0.88);
+  --dock-solid: #ffffff;
+  --dock-border: rgba(15, 20, 30, 0.1);
+  --day-accent: #4285f4;
+  --day-accent-text: #1a66e5;
+  --day-accent-ink: #ffffff;
+  --day-accent-rgb: 66, 133, 244;
+  color-scheme: light;
+}
+
+:root.dark,
+:root[data-theme="dark"] {
+  --bg: #07080b;
+  --bg-elevated: #11141c;
+  --glass: rgba(12, 14, 20, 0.78);
+  --glass-solid: #0e1016;
+  --card-bg: rgba(19, 22, 30, 0.74);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --ink: #f2f4f8;
+  --ink-muted: #8f99ad;
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --ring-track: rgba(255, 255, 255, 0.09);
+  --set-idle-bg: rgba(255, 255, 255, 0.035);
+  --set-idle-border: rgba(255, 255, 255, 0.14);
+  --dock-bg: rgba(16, 19, 27, 0.82);
+  --dock-solid: #11141c;
+  --dock-border: rgba(255, 255, 255, 0.09);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*:not(input):not(textarea) {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Barlow", system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  overscroll-behavior: none;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+  font-size: 16px;
+  touch-action: manipulation;
+}
+
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+
+/* Remove number input spinners cleanly */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Typography helpers (100% offline, zero external requests) */
+.font-display {
+  font-family: "Barlow Condensed", "DIN Condensed", "Roboto Condensed", "Arial Narrow", system-ui, -apple-system, sans-serif;
+  font-stretch: condensed;
+  letter-spacing: 0.02em;
+}
+
+.font-mono-num {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* App Shell */
+.akhada-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+/* Stealth Gym ambient radial glow */
+.akhada-ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      680px circle at 50% -10%,
+      rgba(var(--day-accent-rgb), 0.14) 0%,
+      rgba(var(--day-accent-rgb), 0.03) 42%,
+      transparent 72%
+    );
+  transition: background 320ms ease;
+}
+
+:root:not(.dark) .akhada-ambient-glow {
+  background:
+    radial-gradient(
+      680px circle at 50% -12%,
+      rgba(var(--day-accent-rgb), 0.11) 0%,
+      rgba(var(--day-accent-rgb), 0.02) 45%,
+      transparent 72%
+    );
+}
+
+/* Subtle inline SVG film grain (no external network requests) */
+.akhada-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+:root:not(.dark) .akhada-grain {
+  opacity: 0.022;
+}
+
+/* Translucent blurred top bar with solid fallback */
+.akhada-topbar {
+  background-color: var(--glass-solid);
+  border-bottom: 1px solid var(--card-border);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .akhada-topbar {
+    background-color: var(--glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+}
+
+/* Floating bottom dock with solid fallback & safe area */
+.akhada-dock-wrap {
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+
+.akhada-dock {
+  background-color: var(--dock-solid);
+  border: 1px solid var(--dock-border);
+  box-shadow: 0 14px 38px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+:root:not(.dark) .akhada-dock {
+  box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .akhada-dock {
+    background-color: var(--dock-bg);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+}
+
+/* Main scrollable area */
+.akhada-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Glass exercise card */
+.stealth-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+/* Smooth CSS grid accordion expand */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* Focus states */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--day-accent);
+  outline-offset: 2px;
+}
+
+/* Set button spring pop animation */
+@keyframes set-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  45% {
+    transform: scale(1.14);
+  }
+  75% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-set-pop {
+  animation: set-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Completion glow pulse on progress ring */
+@keyframes ring-complete-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(var(--day-accent-rgb), 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(var(--day-accent-rgb), 0.85));
+  }
+}
+
+.ring-complete-glow {
+  animation: ring-complete-pulse 2.2s ease-in-out infinite;
+}
+
+/* Splash entrance/exit */
+@keyframes splash-rise {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-splash-rise {
+  animation: splash-rise 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Sheet entrance */
+@keyframes sheet-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

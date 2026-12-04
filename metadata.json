@@ -1,0 +1,6 @@
+{
+  "name": "Akhada",
+  "description": "6-day Push/Pull/Legs workout tracker PWA — Lean Strength PPL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
